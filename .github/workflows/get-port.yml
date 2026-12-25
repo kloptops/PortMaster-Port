@@ -1,0 +1,19 @@
+# Puts a port that PortMaster has in this repo, with all its files, so you can work on it. Press "Run workflow" and type its name,
+# or use the button on PortMaster's list of ports, which opens an issue here for you.
+name: Get a port
+on:
+  workflow_dispatch:
+    inputs:
+      name: {description: "Its name, like fallout2 or Fallout 2", required: true}
+  issues:
+    types: [opened]
+permissions: {contents: write, issues: write}
+concurrency: {group: get-port}
+jobs:
+  get:
+    # only you can ask for one: everybody can open an issue here
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Get ') && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    uses: kloptops/PortMaster-Core/.github/workflows/get-port.yml@main
+    with:
+      name: ${{ inputs.name || github.event.issue.title }}
+      issue: ${{ github.event.issue.number || '' }}
