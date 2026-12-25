@@ -1,14 +1,12 @@
 # My PortMaster ports
 
-**Just made this repo?** Here's what to do:
+| | |
+|---|---|
+| **Start a new port** | [Type its name](https://kloptops.github.io/PortMaster-Core/start.html) and the robot makes the folder |
+| **Work on a port that's there** | [Find it](https://kloptops.github.io/PortMaster-Core/) and press "Put it in my repo" |
+| **What's left to do?** | [Issues](../../issues): one conversation for each port, with a list of what's left |
+| **Test zips** | [Releases](../../releases): every change makes a new one, with its own link |
 
-1. Put your port in [ports/](ports). In the browser: **Add file**, **Upload files**, drag the folder in, **Commit changes**.
-   On a computer: `./port new mygame "My Game"`, then `./port share`.
-2. Wait a few minutes. A test zip appears on the [Releases](../../releases) page, with its own link you can give to people.
-   No zip? The [Actions](../../actions) tab says what to fix.
-3. Happy with it? Press **Send it to PortMaster** on that page.
+New here? [The guide](https://kloptops.github.io/PortMaster-Core/guide.html) shows the whole way in pictures, from an empty folder to players' devices.
 
-The whole story, with everything you may need later: [Your first port](https://github.com/kloptops/PortMaster-Core/blob/main/CONTRIBUTING.md).
-For real examples, look at [these ports](https://github.com/kloptops/PortMaster-Ports).
-
-Nothing here is seen by players until you send it and PortMaster's crew has accepted it.
+My ports are in [ports/](ports). Nothing here is seen by players until I send it and PortMaster's crew has accepted it.

@@ -1,0 +1,18 @@
+# Says hello, once, when you've just made this repo
+name: Welcome
+on: {push: {branches: [main]}}
+permissions: {issues: write}
+jobs:
+  hello:
+    if: ${{ github.run_number == 1 && !github.event.repository.is_template }}
+    runs-on: ubuntu-24.04
+    steps:
+      - env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", SITE: "https://kloptops.github.io/PortMaster-Core"}
+        run: |
+          gh issue create --title "Welcome! Start here" --body "This is your workshop: all your ports live here.
+
+          - **[Start a new port]($SITE/start.html?repo=$GH_REPO)**: type its name, and the robot makes the folder and tells you what's left
+          - **[Get a port that PortMaster has]($SITE/?repo=$GH_REPO)**, to fix or improve it
+          - **[The guide]($SITE/guide.html)** shows the whole way in pictures
+
+          Close this when you've had a look. Every port gets its own issue."
